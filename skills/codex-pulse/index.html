@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Codex Pulse · 侧窗</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/cost.js"></script><script defer src="/app.js"></script></head>
+<body><main>
+<header><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#68e8c0"/><path d="M6 19H12L16 9L21 27L25 16L27 19H30" fill="none" stroke="#102721" stroke-width="2.6" stroke-linejoin="round"/></svg><strong>Codex Pulse</strong><small id="live" role="status">连接中</small></header>
+<div id="err" hidden></div>
+<nav><button data-tab="usage" class="on">用量</button><button data-tab="plugins" id="pluginTab">插件</button><button data-tab="price">单价设置</button></nav>
+<section id="usage">
+<select id="session" aria-label="会话"></select>
+<div class="card">
+<div class="row"><span id="period">会话估算</span><button id="unit">USD ⇄</button></div>
+<div id="amount">—</div><div id="model"></div>
+<svg id="chart" viewBox="0 0 320 56" role="img" aria-label="最近 24 次请求的估算费用"></svg>
+<div class="row tiny"><span id="chartText"></span><span id="last"></span></div>
+</div>
+<div class="row tabs"><button class="on" data-scope="session">本会话</button><button data-scope="last">最近一次</button><button data-scope="today">今日全部</button></div>
+<div id="warning" hidden></div>
+<div class="row title"><strong>Token 明细</strong><span id="total"></span></div>
+<div class="grid head"><span>类型</span><span>Token</span><span>估算费用</span></div>
+<div id="counts"></div>
+<div class="row title"><strong>当前模型单价</strong><button id="edit">调整 ↗</button></div>
+<div id="rates"></div><p id="source"></p>
+</section>
+<section id="plugins" hidden><h2>本地插件</h2><p>以配置和安装目录为准。已启用不代表已连接。</p><input id="filter" placeholder="搜索插件、服务或技能" aria-label="搜索"><div id="list"></div></section>
+<section id="price" hidden><h2>计费单价</h2><p>每百万 Token 的美元价格，按服务商和模型分别保存。修改后会重新估算整段历史。</p>
+<form><select id="pair" aria-label="计价模型"></select><div id="inputs"></div>
+<label>美元兑人民币<input id="fx" type="number" min="0.001" max="999" step="any" required></label>
+<button class="primary">保存到本机</button><button id="reset" type="button">恢复此模型默认值</button><p id="feedback" role="status"></p></form>
+<p>预置 evai / gpt-6.3-astra 的报价来自用户提供的价目表，未连接实时调价接口。汇率默认 7.2，仅作换算。请按自己的套餐调整。</p></section>
+<footer>仅本机 · 每 2 秒刷新 · 费用以服务商账单为准</footer>
+</main></body></html>

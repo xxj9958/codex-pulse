@@ -1,0 +1,6 @@
+{
+ "name":"codex-pulse","version":"1.0.0",
+ "description":"Local side window for Codex usage, cost estimates and plugin inventory.",
+ "skills":"./skills/",
+ "interface":{"displayName":"Codex Pulse","shortDescription":"Token 用量、估算费用与本地插件清单","category":"Productivity","brandColor":"#16C5A1"}
+}
